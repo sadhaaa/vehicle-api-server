@@ -1,0 +1,17 @@
+hazelcast:
+  cluster-name: vehicle-api-server
+  network:
+    join:
+      multicast:
+        enabled: true
+      aws:
+        enabled: false
+        tag-key: ServiceName
+        tag-value: svcapi-vehicle
+  map:
+    default:
+      time-to-live-seconds: 600
+      max-idle-seconds: 600
+      eviction:
+        eviction-policy: LRU
+        max-size-policy: PER_NODE

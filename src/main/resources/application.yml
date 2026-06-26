@@ -1,0 +1,110 @@
+info:
+    app:
+        artifact: '@project.artifactId@'
+        description: '@project.description@'
+        name: '@project.name@'
+        group: '@project.groupId@'
+        version: '@project.version@'
+        port: @vehicle-api-server.port@
+        profile: ${spring.profiles.active}
+
+
+server:
+  forward-headers-strategy: native
+  max-http-header-size: 16384
+  port: ${info.app.port}
+  servlet:
+    context-path: "/"
+  error:
+     include-message: always
+     include-binding-errors: always
+     include-stacktrace: never      
+  shutdown: graceful
+
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  application:
+    name: ${info.app.name}
+  datasource:
+    username: ${database.thirdeyemanager.username}
+    password: ${database.thirdeyemanager.password}
+    url: jdbc:mysql://${database.thirdeyemanager.hostname}:${database.thirdeyemanager.port}/${database.thirdeyemanager.dbname}?jdbcCompliantTruncation=false
+    hikari:
+      maximum-pool-size: 35
+      minimum-idle: 2
+      connection-test-query: SELECT 1
+      keepalive-time: 600000
+  jpa:
+    hibernate.ddl-auto: validate
+    generate-ddl: false
+    show-sql: false
+    properties:
+       hibernate.format_sql: true
+    hibernate:
+       naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl    
+  devtools:
+    restart:
+      enabled: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  output:
+     ansi:
+      enabled: ALWAYS
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    shutdown:
+       enabled: true
+    health:
+       show-details: always
+
+logging:
+  file:  
+    name: ./logs/${info.app.artifact}.log
+  level:
+    com.thirdeye.vehicle.api.controller: INFO
+
+keycloak:
+    realm: TEST-RM
+    auth-server-url: https://auth.dev.3rdeyecam.com/auth
+    ssl-required: none
+    resource: test-client-app
+    credentials:
+        secret: 257c445f-ca3b-4e8f-bba0-2ed9339a9193
+    use-resource-role-mappings: false
+    bearer-only: true
+
+swagger:
+  enabled: true
+  redirect: true 
+  dockets:
+    VehicleAPIServ:
+      basePackage: ${info.app.group}
+      path: "/v1/**"
+      apiInfo:
+        title: ${info.app.artifact}
+        version: ${info.app.version}
+        description: ${info.app.description}    
+
+database:
+   thirdeyemanager:
+      dbname: thirdeyemanager
+      port: 3306
+
+stream:
+   host: streamer.internal.dev.3rdeyecam.com
+   port: 8080
+   url: https://${stream.host}:${stream.port}/unit={ipAddress}/hls/MasterFile_{cameraNum}/MasterFile_{cameraNum}.m3u
+
+videoRequest:
+   enableDuplicateCheck: true
+
+hazelcast:
+  aws-enabled: false

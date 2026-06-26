@@ -1,0 +1,30 @@
+
+server:
+  servlet:
+    context-path: "/"
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
+
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driverClassName: org.h2.Driver
+    url: jdbc:h2:mem:myDb;DB_CLOSE_DELAY=-1;MODE=MySQL;NON_KEYWORDS=USER;IGNORECASE=TRUE
+  jpa:
+    hibernate.ddl-auto: create
+    hibernate.dialect: org.hibernate.dialect.H2Dialect
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+stream:
+  host: streamer.internal.dev.3rdeyecam.com
+  port: 8080
+  url: https://${stream.host}:${stream.port}/unit={ipAddress}/hls/MasterFile_{cameraNum}/MasterFile_{cameraNum}.m3u
+
+hazelcast:
+  aws-enabled: false

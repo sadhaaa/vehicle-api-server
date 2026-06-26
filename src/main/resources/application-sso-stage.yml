@@ -1,0 +1,11 @@
+#
+# This file overrides application.yml for environment specific properties.  It is
+# activiated usiong spring profile, "spring.profiles.active=stage"
+#
+#
+
+server:
+  port: 8080
+
+stream:
+   host: streamer2.3rdeyecam.com
